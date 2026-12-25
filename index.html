@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore historical development indicators for Sri Lanka using World Bank open data.">
+    <title>Sri Lanka Development Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="#" class="logo">Sri Lanka <span>Development Explorer</span></a>
+            <span class="data-label">OPEN DATA PROJECT</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <p class="eyebrow">UNDERSTANDING SRI LANKA</p>
+            <h1>Explore Sri Lanka's development over time</h1>
+            <p class="hero-description">
+                Discover how key indicators have changed over the years
+                using data from the World Bank.
+            </p>
+        </section>
+
+        <section class="filters">
+            <div class="filter-group">
+                <label for="indicatorSelect">Development indicator</label>
+                <select id="indicatorSelect">
+                    <option value="SP.POP.TOTL">Population</option>
+                    <option value="NY.GDP.PCAP.CD">GDP per capita</option>
+                    <option value="SP.DYN.LE00.IN">Life expectancy</option>
+                    <option value="IT.NET.USER.ZS">Internet usage</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="startYear">Start year</label>
+                <select id="startYear">
+                    <option value="2000">2000</option>
+                    <option value="2005">2005</option>
+                    <option value="2010">2010</option>
+                    <option value="2015">2015</option>
+                    <option value="2020">2020</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="endYear">End year</label>
+                <select id="endYear">
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                </select>
+            </div>
+
+            <button id="applyFilters" class="apply-button" type="button">
+                Apply filters
+            </button>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <p class="eyebrow">AT A GLANCE</p>
+                <h2>Development indicators</h2>
+            </div>
+            <span class="country-tag">🇱🇰 Sri Lanka</span>
+        </section>
+
+
+        <section class="stats-grid">
+
+            <!-- Population Card -->
+            <article class="stat-card">
+            <span class="stat-icon">👥</span>
+            <p class="stat-title">Population</p>
+            <h3 id="populationValue">—</h3>
+            <p class="stat-description" id="populationYear">
+                Latest available observation
+            </p>
+            </article>
+
+            <!-- GDP Card -->
+            <article class="stat-card">
+            <span class="stat-icon">💰</span>
+            <p class="stat-title">GDP per capita</p>
+            <h3 id="gdpValue">—</h3>
+            <p class="stat-description" id="gdpYear">
+                Current US dollars
+            </p>
+            </article>
+
+            <!-- Life Expectancy Card -->
+            <article class="stat-card">
+            <span class="stat-icon">❤️</span>
+            <p class="stat-title">Life expectancy</p>
+            <h3 id="lifeValue">—</h3>
+            <p class="stat-description" id="lifeYear">
+                Years at birth
+            </p>
+            </article>
+
+            <!-- Internet Usage Card -->
+            <article class="stat-card">
+            <span class="stat-icon">🌐</span>
+            <p class="stat-title">Internet usage</p>
+            <h3 id="internetValue">—</h3>
+            <p class="stat-description" id="internetYear">
+                Percentage of population
+            </p>
+            </article>
+
+        </section>
+
+
+        <section class="chart-section">
+            <div class="section-heading chart-heading">
+                <div>
+                    <p class="eyebrow">HISTORICAL DATA</p>
+                    <h2 id="chartTitle">Population over time</h2>
+                    <p class="section-description">
+                        Explore how the selected indicator has changed.
+                    </p>
+                </div>
+            </div>
+
+            <div id="statusMessage" class="status-message" role="status">
+                Your chart will appear here when data is loaded.
+            </div>
+
+            <div class="chart-container">
+                <canvas id="developmentChart" aria-label="Historical development indicator chart"></canvas>
+            </div>
+
+            <p id="lastUpdated" class="data-note">
+                Data source: World Bank Open Data
+            </p>
+        </section>
+
+
+        <!-- Developer testing controls -->
+        <section class="testing-section">
+
+            <div>
+                <p class="eyebrow">APPLICATION TESTING</p>
+                <h2>Test application responses</h2>
+                <p>
+                    Use these controls to check how the application
+                    responds to slow, failed, and empty data requests.
+                </p>
+            </div>
+
+            <div class="testing-controls">
+
+                <div class="filter-group">
+                    <label for="demoMode">Choose a test scenario</label>
+
+                    <select id="demoMode">
+                        <option value="normal">Normal API response</option>
+                        <option value="slow">Slow API response</option>
+                        <option value="error">Failed API request</option>
+                        <option value="empty">Empty data response</option>
+                    </select>
+                </div>
+
+                <button id="runDemo" class="apply-button" type="button">
+                    Run test
+                </button>
+
+            </div>
+
+            <p id="demoMessage" class="data-note" role="status">
+                Select a scenario and click Run test.
+            </p>
+
+        </section>
+
+
+        <section class="insights-section">
+            <p class="eyebrow">WHAT DOES THE DATA TELL US?</p>
+            <h2>Key insights</h2>
+
+            <div class="insights-grid">
+                <article class="insight-card">
+                    <h3>Latest observation</h3>
+                    <p id="latestInsight">
+                        The latest available observation will appear here.
+                    </p>
+                </article>
+
+                <article class="insight-card">
+                    <h3>Change over time</h3>
+                    <p id="changeInsight">
+                        A comparison of available observations will appear here.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="source-section">
+            <h2>About this data</h2>
+            <p>
+                This application uses publicly available indicators from the
+                World Bank. Data availability and the latest observation year
+                may differ between indicators.
+            </p>
+            <p>
+                These indicators show national-level trends. They do not
+                explain the causes behind changes or represent every
+                individual or district in Sri Lanka.
+            </p>
+            <a href="https://data.worldbank.org/country/sri-lanka"
+               target="_blank" rel="noopener noreferrer">
+                Visit World Bank Sri Lanka data →
+            </a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Sri Lanka Development Explorer | Built with public World Bank data</p>
+        </div>
+    </footer>
+</body>
+</html>
