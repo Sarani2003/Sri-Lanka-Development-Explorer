@@ -385,3 +385,60 @@ body {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+
+/* Responsive Dashboard Improvements */
+
+/* Improve layout on tablets */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 30px 20px;
+    }
+
+    .chart-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .testing-controls {
+        flex-wrap: wrap;
+    }
+}
+
+/* Improve layout on mobile phones */
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 24px 16px;
+    }
+
+    .hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+    }
+
+    .testing-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .testing-controls select,
+    .testing-controls button {
+        width: 100%;
+    }
+
+    .chart-container {
+        min-height: 250px;
+    }
+}
