@@ -137,8 +137,20 @@
             </div>
 
             <div class="chart-container">
-                <canvas id="developmentChart" aria-label="Historical development indicator chart"></canvas>
+                <canvas
+                    id="developmentChart"
+                    role="img"
+                    aria-label="Historical development indicator chart"
+                    aria-describedby="chartDescription">
+                    Historical development indicator chart for Sri Lanka.
+                </canvas>
             </div>
+
+            <p id="chartDescription" class="data-note">
+                This chart displays historical data for the selected development
+                indicator in Sri Lanka. Use the indicator and year filters to
+                explore different data.
+            </p>
 
             <p id="lastUpdated" class="data-note">
                 Data source: World Bank Open Data
