@@ -161,3 +161,39 @@ Developed as a public-data exploration project for the DevConnect final project 
 ## License
 
 This project is intended for educational and demonstration purposes. World Bank data remains subject to the relevant World Bank data terms and attribution requirements.
+
+## Troubleshooting
+
+### 1. Dashboard data is not loading
+
+The application retrieves development indicators from the World Bank API. If the data does not load:
+
+- Check your internet connection.
+- Refresh the browser page.
+- Make sure the World Bank API is accessible.
+- Check the browser's Developer Tools Console for error messages.
+
+### 2. Charts are not displaying
+
+The application uses Chart.js to display development trends.
+
+- Make sure the Chart.js CDN script is loading correctly.
+- Check the browser console for JavaScript errors.
+- Refresh the page and try selecting another indicator.
+
+### 3. How to run the project locally
+
+For the best development experience:
+
+1. Download or clone the project repository.
+2. Open the project folder in Visual Studio Code.
+3. Install the Live Server extension.
+4. Right-click `index.html`.
+5. Select **Open with Live Server**.
+6. The application will open in your default browser.
+
+No backend server or API key is required.
+
+### 4. Missing historical data
+
+Some development indicators may not have values for every year. This is because the availability of observations varies by indicator. The dashboard displays the available data rather than assuming that every year has a value.
