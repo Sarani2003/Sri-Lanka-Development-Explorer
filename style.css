@@ -442,3 +442,13 @@ body {
         min-height: 250px;
     }
 }
+
+/* Accessibility: Visible keyboard focus indicators */
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
